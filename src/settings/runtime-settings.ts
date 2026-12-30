@@ -486,6 +486,12 @@ export interface SettingsView {
   /** Why the saved changes are ignored, while they conflict with the environment. */
   problem?: string;
   refreshSeconds: number;
+  /**
+   * Where identities are registered and read. Not a runtime setting: it is
+   * PLC_DIRECTORY_URL / PLC_RESOLVER_URLS, read at start. Shown so an admin
+   * can see which directory this server uses and what follows from it.
+   */
+  identityDirectory: { registersIn: string; readsFrom: string[] };
 }
 
 export async function describeRuntimeSettings(): Promise<SettingsView> {
@@ -502,6 +508,7 @@ export async function describeRuntimeSettings(): Promise<SettingsView> {
     ...(state.settings.identity.profile ? { profile: state.settings.identity.profile } : {}),
     ...(state.problem ? { problem: state.problem } : {}),
     refreshSeconds: REFRESH_INTERVAL_MS / 1000,
+    identityDirectory: { registersIn: config.plc.directoryUrl.replace(/\/+$/, ''), readsFrom: [...config.plc.resolverUrls] },
     settings: SETTING_ID_LIST.map((id) => {
       const fallbackSource = fallback.sources[id] as Exclude<SettingSource, 'admin'>;
       const view: SettingView = {

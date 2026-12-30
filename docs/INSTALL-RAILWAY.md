@@ -58,7 +58,7 @@ This only sets the starting choices for step 5.
 - **Server address**: filled in for you with the Railway address. If you want your own domain (for example `https://pds.example.org`), enter it here.
 - **Name domain**: everyone on the server gets a name ending in this domain, like `alice.example.org`. Choose carefully: changing it later changes everyone's name.
 - **Dashboard address**: filled in for you with the dashboard's Railway address.
-- **Identity directory**: leave it alone unless you run your own.
+- **Identity directory**: where this server records the permanent ID of each account and community. Keep the OpenFederation directory, or choose your own if you run one. Either way, the wider network (Bluesky and most apps) finds people here only once their IDs are in the public directory, `plc.directory`; you can move there later, when you decide to (Admin, Server settings, Identity directory; [ATPROTO-NETWORK.md](ATPROTO-NETWORK.md)).
 
 Click **Show the records and check them**. The page lists the DNS records to add at your domain provider, each with **Copy** buttons, and checks which ones already work. You can finish setup before they do; DNS changes can take up to an hour.
 

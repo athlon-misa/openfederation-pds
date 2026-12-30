@@ -108,20 +108,21 @@ ${progress()}
       <input id="dashboardUrl" name="dashboardUrl" type="url" inputmode="url" spellcheck="false" aria-describedby="dashboardUrl-hint dashboardUrl-error">
       <p class="error" data-error="dashboardUrl" id="dashboardUrl-error" hidden></p>
     </div>
-    <details class="field" id="plc-details">
-      <summary>Identity directory (most people leave this alone)</summary>
-      <p class="hint">Every account gets a permanent ID that is listed in a public directory, so other servers can find it. Most servers use the OpenFederation directory. Change this only if you run your own.</p>
-      <fieldset>
-        <legend class="visually-hidden">Identity directory</legend>
-        <label class="choice compact"><input type="radio" name="plcChoice" value="default" checked> <span>The OpenFederation directory (<code>plc.openfederation.net</code>)</span></label>
-        <label class="choice compact"><input type="radio" name="plcChoice" value="own"> <span>My own directory</span></label>
-      </fieldset>
+    <fieldset class="field" id="plc-details">
+      <legend><strong>Identity directory</strong></legend>
+      <p class="hint">Every account and community on this server gets a permanent ID. A directory is the public list that says, for each ID, which keys control it and which server hosts it. Other servers and apps find people by looking them up there. This server records each new ID in the directory you choose here.</p>
+      <label class="choice compact"><input type="radio" name="plcChoice" value="default" checked>
+        <span><strong>The OpenFederation directory</strong> (<code>plc.openfederation.net</code>)<span class="hint">Run by the OpenFederation project. Nothing more to install.</span></span></label>
+      <label class="choice compact"><input type="radio" name="plcChoice" value="own">
+        <span><strong>My own directory</strong><span class="hint">One you run yourself, such as the directory server that ships with this software. You control it, which suits installing and testing: nothing you try out is recorded anywhere else.</span></span></label>
       <div class="field" id="plcUrl-field" hidden>
         <label for="plcUrl">My directory's address</label>
         <input id="plcUrl" name="plcUrl" type="url" inputmode="url" spellcheck="false" aria-describedby="plcUrl-error">
         <p class="error" data-error="plcUrl" id="plcUrl-error" hidden></p>
       </div>
-    </details>
+      <p class="hint"><strong>What this affects.</strong> Bluesky and most other apps on the wider network look only in the public directory, <code>plc.directory</code>. With either choice above they find a person or community from this server only once its ID has been copied there. Entries in <code>plc.directory</code> are public and permanent: an ID can be retired there, never deleted.</p>
+      <p class="hint">So you can start here, test, and move to the public directory when you decide to. Nobody's ID or name changes when you do. The dashboard shows which directory is in use, what it means and how to move, under Admin, Server settings, Identity directory.</p>
+    </fieldset>
 
     <div class="panel">
       <h3>Records to add at your domain provider</h3>

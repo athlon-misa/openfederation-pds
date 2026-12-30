@@ -157,6 +157,18 @@ describe('the admin endpoints', () => {
     expect(res.body.refreshSeconds).toBeGreaterThan(0);
   });
 
+  it('says which directory identities are recorded in and looked up in', async () => {
+    const res = await xrpcAuthGet(GET, adminToken);
+    const { registersIn, readsFrom } = res.body.identityDirectory;
+    expect(registersIn).toBe(process.env.PLC_DIRECTORY_URL!.replace(/\/+$/, ''));
+    // This server's own directory is always read first.
+    expect(readsFrom[0]).toBe(registersIn);
+    expect(readsFrom.every((u: string) => /^https?:\/\//.test(u))).toBe(true);
+    // The answer to a change carries it too: the dashboard replaces what it shows with that answer.
+    const update = await xrpcAuthPost(UPDATE, adminToken, { changes: {} });
+    if (update.status === 200) expect(update.body.identityDirectory).toEqual(res.body.identityDirectory);
+  });
+
   it('pen names off refuses new ones at once; on again allows them, without a restart', async () => {
     const off = await update({ pseudonymsEnabled: false });
     expect(off.status).toBe(200);

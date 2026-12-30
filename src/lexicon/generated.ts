@@ -644,6 +644,10 @@ export type NetOpenfederationAdminGetServerSettingsOutput = {
 }>;
   "problem"?: string;
   "refreshSeconds": number;
+  "identityDirectory"?: {
+  "registersIn": string;
+  "readsFrom": Array<string>;
+};
 };
 export type NetOpenfederationAdminGetServerSettingsError = "Forbidden";
 
@@ -705,6 +709,7 @@ export type NetOpenfederationAdminUpdateServerSettingsOutput = {
   "settings": Array<undefined>;
   "problem"?: string;
   "refreshSeconds": number;
+  "identityDirectory"?: undefined;
   "changed": Array<{
   "id": string;
   "envVar": string;
@@ -3614,13 +3619,13 @@ export const lexiconContracts = {
   'net.openfederation.admin.createExportSchedule': { revision: 1, errors: [] as const },
   'net.openfederation.admin.createVerificationChallenge': { revision: 3, errors: ["EmailDeliveryFailed", "NoEmail", "NotFound"] as const },
   'net.openfederation.admin.deleteExportSchedule': { revision: 2, errors: ["NotFound"] as const },
-  'net.openfederation.admin.getServerSettings': { revision: 4, errors: ["Forbidden"] as const },
+  'net.openfederation.admin.getServerSettings': { revision: 5, errors: ["Forbidden"] as const },
   'net.openfederation.admin.importRepo': { revision: 4, errors: ["DidMismatch", "InvalidCar", "InvalidRepo", "InvalidRequest", "InvalidSignature", "PayloadTooLarge", "RepoAlreadyExists", "UnresolvableDid"] as const },
   'net.openfederation.admin.listExportSchedules': { revision: 1, errors: [] as const },
   'net.openfederation.admin.listExportSnapshots': { revision: 1, errors: [] as const },
   'net.openfederation.admin.reverseTakedown': { revision: 1, errors: ["InvalidRequest", "NotFound", "NotTakenDown"] as const },
   'net.openfederation.admin.takedown': { revision: 1, errors: ["Forbidden", "InvalidDeadline", "InvalidRequest", "NotFound"] as const },
-  'net.openfederation.admin.updateServerSettings': { revision: 4, errors: ["Forbidden", "InvalidCombination", "InvalidRequest", "InvalidSetting", "SettingFixedByEnvironment"] as const },
+  'net.openfederation.admin.updateServerSettings': { revision: 5, errors: ["Forbidden", "InvalidCombination", "InvalidRequest", "InvalidSetting", "SettingFixedByEnvironment"] as const },
   'net.openfederation.admin.verifyChallenge': { revision: 1, errors: ["InvalidNonce", "NotFound"] as const },
   'net.openfederation.attestation.createViewingGrant': { revision: 1, errors: ["Forbidden", "InvalidRequest", "NotFound"] as const },
   'net.openfederation.attestation.requestDisclosure': { revision: 1, errors: ["AttestationPublic", "Forbidden", "InvalidRequest", "NotFound"] as const },
