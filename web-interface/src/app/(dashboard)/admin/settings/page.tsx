@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { useServerSettingsQuery, useUpdateServerSettingsMutation } from '@/hooks/use-server-settings';
 import type { ServerSetting, SettingId, SettingValue } from '@/lib/api/server-settings';
+import { IdentityDirectorySection } from '@/components/admin/identity-directory-section';
 import {
   APPROVAL, CONFIRM_ACK, CUSTODY, CUSTODY_ORDER, EMAIL_POLICY, GROUPS, LOOKS, GROUP_ORDER, MOVE_POLICY, SETTING_HINT, SETTING_LABEL,
   effectsOnPeople, fallbackText, formatValue, sourceText, type GroupId,
@@ -74,6 +75,7 @@ export default function ServerSettingsPage() {
           profile={query.data!.profile}
         />
       ))}</div>}
+      {query.data?.identityDirectory && <IdentityDirectorySection directory={query.data.identityDirectory} />}
     </div>
   );
 }

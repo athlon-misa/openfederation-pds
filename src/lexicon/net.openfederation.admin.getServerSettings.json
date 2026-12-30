@@ -1,7 +1,7 @@
 {
   "lexicon": 1,
   "id": "net.openfederation.admin.getServerSettings",
-  "revision": 4,
+  "revision": 5,
   "description": "The server settings an admin can change at runtime: pen names, custody modes, device signing, invite-only sign-up, approving new accounts, whether community owners may create invite codes, email verification, moving here, federation peers and whether other apps may sign people in through this server. Requires admin role.",
   "defs": {
     "main": {
@@ -50,6 +50,33 @@
         "refreshSeconds": {
           "type": "integer",
           "description": "How often every instance re-reads the settings; a change reaches other instances within this time."
+        },
+        "identityDirectory": {
+          "type": "ref",
+          "ref": "#identityDirectory"
+        }
+      }
+    },
+    "identityDirectory": {
+      "type": "object",
+      "description": "The PLC directories this server uses. Not changeable here: PLC_DIRECTORY_URL and PLC_RESOLVER_URLS, read when the server starts.",
+      "required": [
+        "registersIn",
+        "readsFrom"
+      ],
+      "properties": {
+        "registersIn": {
+          "type": "string",
+          "format": "uri",
+          "description": "The directory new identities are registered in (PLC_DIRECTORY_URL)."
+        },
+        "readsFrom": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "The directories identities are looked up in, in order; the first that knows an identity answers (PLC_RESOLVER_URLS)."
         }
       }
     },

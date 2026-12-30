@@ -39,6 +39,8 @@ export interface ServerSettingsResponse {
   settings: ServerSetting[];
   problem?: string;
   refreshSeconds: number;
+  /** Where identities are registered and looked up; absent on servers before lexicon revision 5. */
+  identityDirectory?: { registersIn: string; readsFrom: string[] };
 }
 
 export interface UpdateServerSettingsResponse extends ServerSettingsResponse {

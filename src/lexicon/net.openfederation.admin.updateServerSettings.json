@@ -1,7 +1,7 @@
 {
   "lexicon": 1,
   "id": "net.openfederation.admin.updateServerSettings",
-  "revision": 4,
+  "revision": 5,
   "description": "Change server settings at runtime, without a restart. Requires admin role. Each change is audited (server.settings.update) with its value before and after.",
   "defs": {
     "main": {
@@ -47,6 +47,10 @@
             },
             "refreshSeconds": {
               "type": "integer"
+            },
+            "identityDirectory": {
+              "type": "ref",
+              "ref": "net.openfederation.admin.getServerSettings#identityDirectory"
             },
             "changed": {
               "type": "array",
