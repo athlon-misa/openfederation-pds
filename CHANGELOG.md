@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **106 fewer packages in the server** (production dependencies 355 → 249). S3 blob storage (`BLOB_STORAGE=s3`) no longer uses `@aws-sdk/client-s3`, which brought about a hundred packages for four requests: `src/blob/s3-client.ts` signs put, get, delete and head itself (AWS Signature Version 4, `fetch`). Same settings (`BLOB_S3_*`), same object keys, same addressing (bucket in the path with `BLOB_S3_ENDPOINT`, in the host name on AWS); transient failures are still retried (three attempts), and a request now gives up after 60 seconds instead of waiting indefinitely. Not supported, as before: temporary credentials (session tokens). `@atproto/api` and `@atproto/xrpc` were listed but never imported and are removed.
+
 ### Fixed
 
 - **Signing out of Mastodon no longer ends on a 404** (ADR-005). With `OMNIAUTH_ONLY=true` Mastodon sends every sign-out to the OpenID Connect provider's sign-out address, which the provider did not have. New `{issuer}/end_session` (RP-initiated logout, in discovery as `end_session_endpoint`): there is no sign-in session to end, so it sends the person back to `post_logout_redirect_uri` when that is on the same origin as one of the app's registered redirect URIs (the app known from `client_id` or a signed `id_token_hint`), and shows a signed-out page otherwise. The Mastodon preset now prints `OIDC_IDP_LOGOUT_REDIRECT_URI`. The Mastodon demo's media volume is mounted at `/opt/mastodon/public/system`, where Mastodon 4.5 keeps uploads (avatars failed with "Permission denied").

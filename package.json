@@ -64,15 +64,12 @@
     "url": "https://github.com/athlon-misa/openfederation-pds/issues"
   },
   "dependencies": {
-    "@atproto/api": "^0.18.20",
     "@atproto/crypto": "^0.4.5",
     "@atproto/identity": "^0.4.10",
     "@atproto/lexicon": "^0.6.1",
     "@atproto/oauth-client-node": "^0.3.17",
     "@atproto/oauth-provider": "^0.15.11",
     "@atproto/repo": "^0.8.12",
-    "@atproto/xrpc": "^0.7.7",
-    "@aws-sdk/client-s3": "^3.1018.0",
     "@cloudflare/blindrsa-ts": "0.4.6",
     "@noble/curves": "^1.9.7",
     "@noble/hashes": "^1.8.0",
@@ -94,10 +91,10 @@
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
     "@did-plc/server": "^0.0.1",
-    "@solana/web3.js": "^3.2.1",
     "@fedify/vocab": "^2.4.5",
     "@fedify/vocab-runtime": "^2.4.5",
     "@fedify/webfinger": "^2.4.5",
+    "@solana/web3.js": "^3.2.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
