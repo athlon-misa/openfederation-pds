@@ -1,5 +1,11 @@
 # @open-federation/lexicon
 
+## 0.12.0
+
+### Minor Changes
+
+- 4e21d94: `net.openfederation.admin.getServerSettings` and `updateServerSettings` (revision 5) return `identityDirectory`: the PLC directory this server registers new identities in (`registersIn`) and the directories it looks identities up in, in order (`readsFrom`).
+
 ## 0.11.0
 
 ### Minor Changes
