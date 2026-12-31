@@ -26,7 +26,7 @@ Tracking issues use the `status/shipped`, `status/needs-validation`, `status/par
 
 ## Install & first-run setup — setup page, Railway, images, VPS appliance and Synology project **shipped** ([#405](https://github.com/athlon-misa/openfederation-pds/issues/405))
 
-The setup page and the Railway template run in production. The images, the appliance, the installer and the Synology project are tested in containers but not yet on real hardware, and the images are published from the next release (0.7.0) onwards.
+The setup page and the Railway template run in production. The images, the appliance, the installer and the Synology project are tested in containers but not yet on real hardware, and the images are published with each release since 0.7.0.
 
 - `src/index.ts` loads the settings file, runs setup mode when needed (`src/setup/launcher.ts`, `mode.ts`), then imports the server, so `src/config.ts` reads the wizard's settings on its first import. Nothing in `src/setup/` imports `src/config.ts` (`tests/unit/setup-config-free.test.ts`).
 - Setup mode: production with neither `AUTH_JWT_SECRET` nor `KEY_ENCRYPTION_SECRET` and no settings file, or `OPENFEDERATION_SETUP=on`. Serves `/setup`, its assets and API, and `/health` (`status: "setup"`); everything else 503 `SetupRequired`.
