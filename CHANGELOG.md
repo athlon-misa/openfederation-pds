@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **`ws` 8.23.4** (GHSA-25qv-j4h4-x525, GHSA-8862-65x6-997w, GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr: denial of service through WebSocket frames). It comes with `ethers`, which pins 8.23.1 even in its latest release (6.18.0), so an override in `package.json` raises it; remove it once `ethers` asks for 8.23.4 or later. The server opens no WebSocket, neither to clients nor to chain RPC endpoints (`JsonRpcProvider` over HTTP).
+
 ### Changed
 
 - **The identity directory is explained where it is chosen and where it is in use.** The setup wizard's Addresses step no longer hides the choice behind "most people leave this alone": it says what a directory is, what each choice means (the OpenFederation directory, or your own, such as the directory server shipped in `plc-server/`), that Bluesky and most apps find people here only once their IDs are in `plc.directory`, that entries there are public and permanent, and that you can install and test first and move later. Admin, Server settings has a new read-only **Identity directory** section: which directory new identities are recorded in, which ones are read and in what order, what that means today, and, until the server registers in `plc.directory`, the steps to move there (see what would be copied, copy, then switch), what changes for people already here and that it cannot be undone. `net.openfederation.admin.getServerSettings` and `updateServerSettings` (revision 5) return `identityDirectory: { registersIn, readsFrom[] }`. No behaviour changes: the directory is still `PLC_DIRECTORY_URL` / `PLC_RESOLVER_URLS`, read at start.
